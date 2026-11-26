@@ -1,27 +1,28 @@
+"use client";
+
 import Link from "next/link";
 import NextImage from "next/image";
+import { useI18n } from "@/i18n";
 
 export default function Footer() {
+  const { t } = useI18n();
+  const year = new Date().getFullYear();
+  const copyright = t("footer_copyright").replace("{year}", String(year));
+
   return (
     <footer
-      className="relative w-full flex justify-between items-center"
+      className="relative w-full flex flex-col md:flex-row md:justify-between md:items-center items-center gap-5 md:gap-6"
       style={{
         boxSizing: "border-box",
-        padding: "24px 40px",
-        height: "96px",
+        padding: "24px 20px",
+        minHeight: "96px",
         background: "#1a4152",
         borderTop: "1px solid rgba(255, 255, 255, 0.2)",
         zIndex: 9,
       }}
     >
       {/* Logo */}
-      <div
-        style={{
-          width: "141px",
-          height: "28px",
-          position: "relative",
-        }}
-      >
+      <div className="md:ml-5 shrink-0" style={{ width: 141, height: 28 }}>
         <NextImage
           src="/strovia-logo-white.png"
           alt="Strovia Logo"
@@ -31,19 +32,22 @@ export default function Footer() {
         />
       </div>
 
-      {/* Legal Links */}
-      <nav className="flex items-center gap-6">
-        <Link
-          href="/privacy-policy"
-          className="text-sm text-white/80 hover:text-white transition-colors"
-        >
-          Kebijakan Privasi
-        </Link>
-      </nav>
+      {/* Legal Links + Copyright */}
+      <div className="flex flex-col items-center gap-2 md:flex-row md:gap-6 text-center md:text-left">
+        <nav className="flex items-center gap-6">
+          <Link
+            href="/privacy-policy"
+            className="text-sm text-white/80 hover:text-white transition-colors"
+          >
+            {t("footer_privacy_policy")}
+          </Link>
+        </nav>
+        <span className="text-xs text-white/60">{copyright}</span>
+      </div>
 
       {/* Social Media */}
       <div
-        className="flex flex-row items-center"
+        className="flex flex-row items-center md:mr-5 shrink-0"
         style={{
           boxSizing: "border-box",
           padding: "12px 24px",
@@ -58,6 +62,7 @@ export default function Footer() {
         {/* Telegram Icon */}
         <a
           href="#"
+          aria-label="Telegram"
           className="flex flex-row items-center hover:opacity-80 transition-opacity"
           style={{
             padding: "0px",

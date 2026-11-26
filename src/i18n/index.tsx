@@ -504,6 +504,8 @@ const dict: Dict = {
     contact_default_subject: "Pertanyaan tentang Strovia",
     contact_body_greeting: "Halo tim Strovia,",
     contact_body_from: "Dari",
+    footer_privacy_policy: "Kebijakan Privasi",
+    footer_copyright: "© {year} Strovia. Hak cipta dilindungi.",
   },
   en: {
     cmsTitle: "Admin CMS",
@@ -995,6 +997,8 @@ const dict: Dict = {
     contact_default_subject: "Question about Strovia",
     contact_body_greeting: "Hello Strovia team,",
     contact_body_from: "From",
+    footer_privacy_policy: "Privacy Policy",
+    footer_copyright: "© {year} Strovia. All rights reserved.",
   },
 };
 
