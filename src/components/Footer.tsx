@@ -1,3 +1,4 @@
+import Link from "next/link";
 import NextImage from "next/image";
 
 export default function Footer() {
@@ -29,6 +30,16 @@ export default function Footer() {
           className="object-contain"
         />
       </div>
+
+      {/* Legal Links */}
+      <nav className="flex items-center gap-6">
+        <Link
+          href="/privacy-policy"
+          className="text-sm text-white/80 hover:text-white transition-colors"
+        >
+          Kebijakan Privasi
+        </Link>
+      </nav>
 
       {/* Social Media */}
       <div
