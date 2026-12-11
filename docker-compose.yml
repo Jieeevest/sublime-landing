@@ -18,3 +18,17 @@ services:
     command: ["sh", "-c", "npm run build && npm run start"]
     ports:
       - "3045:3045"
+    # ===== HARDENING (prevent malware re-execution) =====
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+      - /var/tmp:rw,noexec,nosuid,nodev,size=16m
+      - /dev/shm:rw,noexec,nosuid,nodev,size=16m
