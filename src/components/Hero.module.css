@@ -70,9 +70,10 @@
 
 /* Buttons */
 .buttonGroup {
-  gap: 16px;
-  width: 328px;
-  height: 40px;
+  gap: 12px;
+  width: auto;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
 .primaryButton {
@@ -286,8 +287,8 @@
   }
 
   .buttonGroup {
-    width: 380px;
-    height: 48px;
+    width: auto;
+    gap: 14px;
   }
 
   .primaryButton {
