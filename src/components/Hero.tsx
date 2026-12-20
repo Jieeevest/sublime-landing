@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "./Navbar";
 import styles from "./Hero.module.css";
 import { useI18n } from "@/i18n";
+import AppStoreButtons from "./AppStoreButtons";
 
 export default function Hero() {
   const { t } = useI18n();
@@ -58,13 +59,7 @@ export default function Hero() {
               </span>
             </Link>
 
-            <button
-              className={`${styles.outlineButton} flex flex-row justify-center items-center`}
-            >
-              <span className={`${styles.buttonText} text-gray-900`}>
-                {t("hero_cta_secondary")}
-              </span>
-            </button>
+            <AppStoreButtons />
           </div>
         </div>
 
