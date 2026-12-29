@@ -4,6 +4,7 @@ import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { useGetMeQuery } from "@/redux/api/sublimeApi";
+import { useI18n } from "@/i18n";
 import PersonalInfoTab from "@/components/dashboard/profile/PersonalInfoTab";
 import ReferralTab from "@/components/dashboard/profile/ReferralTab";
 import SubscriptionTab from "@/components/dashboard/profile/SubscriptionTab";
@@ -11,7 +12,25 @@ import SecurityTab from "@/components/dashboard/profile/SecurityTab";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Suspense } from "react";
 
+const getInitials = (name: string) => {
+  if (!name) return "U";
+  return name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase()
+    .substring(0, 2);
+};
+
+const TAB_LABEL_KEYS: Record<string, string> = {
+  "Informasi Pribadi": "profile_tab_personal",
+  Referral: "profile_tab_referral",
+  Berlangganan: "profile_tab_subscription",
+  Keamanan: "profile_tab_security",
+};
+
 function ProfileContent() {
+  const { t } = useI18n();
   const router = useRouter();
   const searchParams = useSearchParams();
   const pathname = usePathname();
@@ -41,12 +60,18 @@ function ProfileContent() {
 
   return (
     <DashboardLayout activeItem="Profile">
-      <div className="w-full min-w-0 max-w-[1347px] mx-auto overflow-x-hidden p-4 space-y-6 sm:p-10 sm:space-y-10">
-        {/* Header Title */}
-        <div className="flex items-center gap-2">
-          <h2 className="text-2xl font-medium text-[#1F1F1F] font-sans">
-            Profil
-          </h2>
+      <div
+        className="w-full min-w-0 max-w-[1267px] mx-auto overflow-x-hidden space-y-8 px-4 pb-10 sm:px-10"
+        style={{ fontFamily: "'PP Neue Montreal', sans-serif" }}
+      >
+        {/* Header */}
+        <div>
+          <h1 className="text-xl font-semibold text-[#5A96A0]">
+            {t("profile_title")}
+          </h1>
+          <p className="mt-1 text-sm text-[#8E8E8E]">
+            {t("profile_subtitle")}
+          </p>
         </div>
 
         {/* Profile Banner */}
@@ -55,7 +80,13 @@ function ProfileContent() {
           <div className="h-[140px] sm:h-[200px] md:h-[240px] w-full relative bg-[#004B50]">
             <div className="absolute inset-0 bg-gradient-to-t from-[rgba(0,0,0,0.8)] via-transparent to-transparent opacity-80"></div>
             {/* You might want to use a real image here if available */}
-            <div className="absolute inset-0 bg-[url('/grainy-gradient-background-noise-texture-backdrop-webpage-header-banner-design 1.png')] bg-cover bg-center opacity-50 mix-blend-overlay"></div>
+            <div
+              className="absolute inset-0 bg-cover bg-center opacity-50 mix-blend-overlay"
+              style={{
+                backgroundImage:
+                  "url(/grainy-gradient-background-noise-texture-backdrop-webpage-header-banner-design%201.png)",
+              }}
+            ></div>
           </div>
 
           {/* Profile Info Overlay (Avatar & Name) */}
@@ -63,13 +94,19 @@ function ProfileContent() {
             <div className="flex flex-col items-start gap-4 w-full min-w-0 sm:flex-row sm:items-end sm:gap-6">
               {/* Avatar */}
               <div className="relative w-24 h-24 rounded-full border-4 border-white bg-white p-1 flex-shrink-0 sm:w-32 sm:h-32">
-                <div className="w-full h-full rounded-full overflow-hidden relative bg-gray-100">
-                  <Image
-                    src={user?.data?.avatar || "/user-1.png"}
-                    alt="Profile"
-                    fill
-                    className="object-cover"
-                  />
+                <div className="w-full h-full rounded-full overflow-hidden relative bg-gradient-to-br from-primary to-primary-600 flex items-center justify-center">
+                  {user?.data?.avatar_url ? (
+                    <Image
+                      src={user.data.avatar_url}
+                      alt="Profile"
+                      fill
+                      className="object-cover"
+                    />
+                  ) : (
+                    <span className="text-white text-3xl font-semibold sm:text-4xl">
+                      {getInitials(user?.data?.name)}
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -83,20 +120,15 @@ function ProfileContent() {
                 </p>
                 <span className="bg-[#3197A5]/10 text-[#0B6D86] text-xs px-2 py-1 rounded font-medium sm:bg-white/20 sm:backdrop-blur-md sm:text-white">
                   {user?.data?.subscription?.isActive
-                    ? "Berlangganan"
-                    : "Gratis"}
+                    ? t("profile_status_subscribed")
+                    : t("profile_status_free")}
                 </span>
               </div>
-            </div>
-
-            {/* Action Tabs (Optional/Right side) */}
-            <div className="hidden sm:flex gap-4 mb-4">
-              {/* Could add 'Edit Profile' button or similar here if needed */}
             </div>
           </div>
 
           {/* Tabs Navigation */}
-          <div className="flex items-center justify-start overflow-x-auto px-4 h-12 border-t border-gray-100 scrollbar-hide sm:justify-end sm:px-6">
+          <div className="flex items-center justify-start overflow-x-auto px-4 h-12 border-t border-gray-100 scrollbar-hide sm:px-6">
             {["Informasi Pribadi", "Referral", "Berlangganan", "Keamanan"].map(
               (tab) => (
                 <button
@@ -172,7 +204,7 @@ function ProfileContent() {
                         <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
                       </svg>
                     )}
-                    {tab}
+                    {t(TAB_LABEL_KEYS[tab])}
                   </span>
                   {currentTab === tab && (
                     <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#3197A5]"></span>

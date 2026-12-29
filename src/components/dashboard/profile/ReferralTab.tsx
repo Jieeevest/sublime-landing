@@ -12,6 +12,7 @@ import {
   useGetWithdrawalBalanceQuery,
 } from "@/redux/api/sublimeApi";
 import { useState } from "react";
+import { useI18n } from "@/i18n";
 import toast from "react-hot-toast";
 import { Share2, UserPlus, Gift, Copy } from "lucide-react";
 import ShareReferralModal from "./ShareReferralModal";
@@ -44,6 +45,8 @@ type WithdrawalItem = {
 };
 
 export default function ReferralTab() {
+  const { t, lang } = useI18n();
+  const locale = lang === "en" ? "en-US" : "id-ID";
   const { data: userData } = useGetMeQuery(undefined);
   const {
     data: affiliateData,
@@ -87,7 +90,7 @@ export default function ReferralTab() {
   const handleCopy = () => {
     navigator.clipboard.writeText(referralCode);
     setCopied(true);
-    toast.success("Kode referral berhasil disalin!");
+    toast.success(t("profile_referral_copy_success"));
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -98,11 +101,11 @@ export default function ReferralTab() {
   const handleRegister = async () => {
     try {
       await registerAffiliate({}).unwrap();
-      toast.success("Berhasil mendaftar program affiliate!");
+      toast.success(t("profile_referral_register_success"));
       refetchAffiliate();
     } catch (error) {
       console.error("Register affiliate error:", error);
-      toast.error("Gagal mendaftar. Silakan coba lagi.");
+      toast.error(t("profile_referral_register_failed"));
     }
   };
 
@@ -118,7 +121,7 @@ export default function ReferralTab() {
       refetchBalance();
     } catch (error) {
       console.error("Withdrawal error:", error);
-      toast.error("Gagal mengirim permintaan penarikan.");
+      toast.error(t("profile_referral_withdraw_failed"));
       throw error;
     }
   };
@@ -126,11 +129,11 @@ export default function ReferralTab() {
   const handleUpdateBank = async (data: unknown) => {
     try {
       await addBank(data).unwrap();
-      toast.success("Rekening berhasil ditambahkan");
+      toast.success(t("profile_referral_bank_added"));
       refetchBanks();
     } catch (error) {
       console.error("Add bank error:", error);
-      toast.error("Gagal menyimpan rekening.");
+      toast.error(t("profile_referral_bank_failed"));
     }
   };
 
@@ -147,11 +150,10 @@ export default function ReferralTab() {
     return (
       <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 text-center">
         <h3 className="text-xl font-bold text-[#1F1F1F] mb-4">
-          Program Referral
+          {t("profile_referral_join_title")}
         </h3>
         <p className="text-gray-500 mb-6 max-w-md mx-auto">
-          Anda belum terdaftar sebagai affiliate. Bergabunglah sekarang untuk
-          mulai mendapatkan komisi!
+          {t("profile_referral_join_desc")}
         </p>
         <button
           onClick={handleRegister}
@@ -161,7 +163,7 @@ export default function ReferralTab() {
           {isRegistering && (
             <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
           )}
-          Daftar Affiliate
+          {t("profile_referral_join_button")}
         </button>
       </div>
     );
@@ -175,11 +177,10 @@ export default function ReferralTab() {
         <div className="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-gray-100 flex flex-col justify-between gap-6 h-full">
           <div>
             <h3 className="text-lg sm:text-xl font-bold text-[#1F1F1F] mb-2">
-              Program Referral Strovia
+              {t("profile_referral_title")}
             </h3>
             <p className="text-gray-500 text-sm">
-              Undang teman untuk mendapatkan komisi sebesar 20% setiap pengguna
-              yang mendaftar dan berlangganan melalui kode referralmu.
+              {t("profile_referral_desc")}
             </p>
           </div>
 
@@ -190,11 +191,10 @@ export default function ReferralTab() {
                 <Share2 size={24} strokeWidth={2.5} />
               </div>
               <h4 className="text-xs font-bold text-[#1F1F1F] mb-1">
-                Bagikan Kode Referral
+                {t("profile_referral_share_code")}
               </h4>
               <p className="text-[10px] text-gray-400">
-                Gunakan kode unik kamu untuk mengajak teman bergabung di
-                Strovia.
+                {t("profile_referral_step1_desc")}
               </p>
             </div>
 
@@ -237,10 +237,10 @@ export default function ReferralTab() {
                 <UserPlus size={24} strokeWidth={2.5} />
               </div>
               <h4 className="text-xs font-bold text-[#1F1F1F] mb-1">
-                Teman Melakukan Pendaftaran dan Pembayaran
+                {t("profile_referral_step2_title")}
               </h4>
               <p className="text-[10px] text-gray-400">
-                Temanmu membuat akun melalui link/kode kamu.
+                {t("profile_referral_step2_desc")}
               </p>
             </div>
 
@@ -283,11 +283,10 @@ export default function ReferralTab() {
                 <Gift size={24} strokeWidth={2.5} />
               </div>
               <h4 className="text-xs font-bold text-[#1F1F1F] mb-1">
-                Dapatkan Royalti 20%
+                {t("profile_referral_step3_title")}
               </h4>
               <p className="text-[10px] text-gray-400">
-                Selama setiap teman yang menggunakan kode referralmu aktif
-                berlangganan.
+                {t("profile_referral_step3_desc")}
               </p>
             </div>
           </div>
@@ -301,22 +300,24 @@ export default function ReferralTab() {
                 Rp{" "}
                 {Number(
                   balanceData?.data?.balance?.available || 0,
-                ).toLocaleString("id-ID")}
+                ).toLocaleString(locale)}
               </h3>
-              <p className="text-xs text-gray-400">Saldo Referral</p>
+              <p className="text-xs text-gray-400">
+                {t("profile_referral_balance")}
+              </p>
             </div>
             <button
               onClick={handleWithdrawalRequest}
               className="px-3 sm:px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs font-medium rounded-full transition-colors flex-shrink-0 whitespace-nowrap"
-              title="Tarik Dana"
+              title={t("profile_referral_withdraw")}
             >
-              Tarik Dana
+              {t("profile_referral_withdraw")}
             </button>
           </div>
 
           <div className="bg-white border border-dashed border-gray-200 rounded-xl p-4 mb-6 relative">
             <p className="text-[10px] text-gray-400 absolute top-2 left-4 bg-white px-1">
-              Kode Referral
+              {t("profile_referral_code")}
             </p>
             <div className="flex items-center justify-between mt-2">
               <span className="text-lg font-bold text-[#1F1F1F] tracking-wide">
@@ -336,7 +337,7 @@ export default function ReferralTab() {
             onClick={handleShare}
             className="w-full bg-[#3197A5] hover:bg-[#288a96] text-white py-3 rounded-xl font-medium text-sm transition-colors mt-auto"
           >
-            Bagikan
+            {t("profile_referral_share")}
           </button>
         </div>
       </div>
@@ -346,7 +347,7 @@ export default function ReferralTab() {
         {/* Referral List (Takes up 2 cols) */}
         <div className="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-gray-100 h-full overflow-hidden flex flex-col">
           <h4 className="text-base sm:text-lg font-bold text-[#1F1F1F] mb-5 sm:mb-6">
-            Daftar Teman
+            {t("profile_referral_friends_title")}
           </h4>
 
           {/* Empty State */}
@@ -360,16 +361,16 @@ export default function ReferralTab() {
                 <UserPlus size={48} className="text-[#3197A5]" />
               </div>
               <h5 className="text-sm font-bold text-[#1F1F1F] mb-1">
-                Kamu belum memiliki peserta referral
+                {t("profile_referral_empty_title")}
               </h5>
               <p className="text-xs text-gray-400 max-w-xs mb-6">
-                Ajak teman pertama kamu dan dapatkan royalti 20% setiap bulan*.
+                {t("profile_referral_empty_desc")}
               </p>
               <button
                 onClick={handleShare}
                 className="px-6 py-2.5 bg-[#3197A5] hover:bg-[#288a96] text-white rounded-full text-xs font-medium transition-colors"
               >
-                Bagikan Kode Referral
+                {t("profile_referral_share_code")}
               </button>
             </div>
           ) : (
@@ -377,8 +378,12 @@ export default function ReferralTab() {
               <table className="w-full min-w-[520px] text-sm text-left">
                 <thead className="text-gray-400 text-xs bg-gray-50 rounded-lg">
                   <tr>
-                    <th className="py-3 px-4 rounded-l-lg font-medium">Nama</th>
-                    <th className="py-3 px-4 font-medium">Tanggal</th>
+                    <th className="py-3 px-4 rounded-l-lg font-medium">
+                      {t("profile_referral_col_name")}
+                    </th>
+                    <th className="py-3 px-4 font-medium">
+                      {t("profile_referral_col_date")}
+                    </th>
                     <th className="py-3 px-4 font-medium">Reward</th>
                     <th className="py-3 px-4 rounded-r-lg font-medium">
                       Status
@@ -415,11 +420,11 @@ export default function ReferralTab() {
                         </td>
                         <td className="py-4 px-4 text-gray-500">
                           {isValidDate
-                            ? date?.toLocaleDateString("id-ID")
+                            ? date?.toLocaleDateString(locale)
                             : "-"}
                         </td>
                         <td className="py-4 px-4 text-[#3197A5] font-medium">
-                          Rp {rewardValue.toLocaleString("id-ID")}
+                          Rp {rewardValue.toLocaleString(locale)}
                         </td>
                         <td className="py-4 px-4">
                           <span
@@ -441,13 +446,13 @@ export default function ReferralTab() {
         <div className="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-gray-100 h-full overflow-hidden flex flex-col">
           <div className="flex items-center justify-between gap-3 mb-5 sm:mb-6">
             <h4 className="text-base sm:text-lg font-bold text-[#1F1F1F]">
-              Riwayat Pencairan
+              {t("profile_referral_history_title")}
             </h4>
             <button
               onClick={handleWithdrawalRequest}
               className="text-xs sm:text-sm text-[#3197A5] font-medium hover:underline whitespace-nowrap flex-shrink-0"
             >
-              Request Penarikan
+              {t("profile_referral_request_withdraw")}
             </button>
           </div>
 
@@ -464,10 +469,10 @@ export default function ReferralTab() {
                 </div>
               </div>
               <h5 className="text-sm font-bold text-[#1F1F1F] mb-1">
-                Belum ada riwayat pencairan
+                {t("profile_referral_history_empty_title")}
               </h5>
               <p className="text-xs text-gray-400 max-w-xs">
-                Tarik dana referral kamu ketika saldo sudah mencukupi.
+                {t("profile_referral_history_empty_desc")}
               </p>
             </div>
           ) : (
@@ -492,10 +497,10 @@ export default function ReferralTab() {
                   >
                     <div>
                       <p className="text-sm font-bold text-[#1F1F1F]">
-                        Rp {amountNumber.toLocaleString("id-ID")}
+                        Rp {amountNumber.toLocaleString(locale)}
                       </p>
                       <p className="text-xs text-gray-400">
-                        {isValidDate ? date?.toLocaleDateString("id-ID") : "-"}
+                        {isValidDate ? date?.toLocaleDateString(locale) : "-"}
                       </p>
                     </div>
                     <span

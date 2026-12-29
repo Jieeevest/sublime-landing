@@ -387,9 +387,16 @@ export default function DashboardTopbar() {
                 onClick={toggleProfile}
                 className="rounded-lg p-1 transition-colors hover:bg-white/10 sm:hover:bg-gray-50"
               >
-                <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary to-primary-600 ring-2 ring-transparent transition-all hover:ring-primary/20 sm:h-10 sm:w-10">
+                <div className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary to-primary-600 ring-2 ring-transparent transition-all hover:ring-primary/20 sm:h-10 sm:w-10">
                   {isLoading ? (
                     <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent"></div>
+                  ) : user?.data?.avatar_url ? (
+                    <Image
+                      src={user.data.avatar_url}
+                      alt="Profile"
+                      fill
+                      className="object-cover"
+                    />
                   ) : (
                     <span className="text-sm font-semibold text-white">
                       {getInitials(user?.data?.name)}

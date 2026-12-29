@@ -4,6 +4,7 @@ import { X, ChevronRight, Plus, Check } from "lucide-react";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import AddBankModal from "./AddBankModal";
+import { useI18n } from "@/i18n";
 import toast from "react-hot-toast";
 
 interface SavedBank {
@@ -34,6 +35,8 @@ export default function WithdrawalModal({
   onRequestWithdrawal,
   isLoadingAction,
 }: WithdrawalModalProps) {
+  const { t, lang } = useI18n();
+  const locale = lang === "en" ? "en-US" : "id-ID";
   const [step, setStep] = useState<Step>("INPUT");
   const [amount, setAmount] = useState("");
   const [isAddBankOpen, setIsAddBankOpen] = useState(false);
@@ -57,12 +60,12 @@ export default function WithdrawalModal({
   const handleNext = () => {
     if (step === "INPUT") {
       const numAmount = parseInt(amount || "0", 10);
-      if (numAmount < 10000) {
-        toast.error("Minimal penarikan Rp 10.000");
+      if (numAmount < 100000) {
+        toast.error(t("profile_withdraw_min_error"));
         return;
       }
       if (numAmount > balance) {
-        toast.error("Saldo tidak mencukupi");
+        toast.error(t("profile_withdraw_insufficient"));
         return;
       }
       // Skip bank selection if bank already saved
@@ -94,7 +97,9 @@ export default function WithdrawalModal({
   const renderInputStep = () => (
     <>
       <div className="flex justify-between items-center mb-6">
-        <h3 className="text-lg font-bold text-[#1E1E1E]">Tarik Dana</h3>
+        <h3 className="text-lg font-bold text-[#1E1E1E]">
+          {t("profile_referral_withdraw")}
+        </h3>
         <button
           onClick={onClose}
           className="text-gray-400 hover:text-gray-600 transition-colors"
@@ -105,14 +110,16 @@ export default function WithdrawalModal({
 
       <div className="bg-[#E0F2F4] rounded-2xl p-6 text-center mb-6">
         <h2 className="text-2xl font-bold text-[#3197A5] mb-1">
-          Rp {balance.toLocaleString("id-ID")}
+          Rp {balance.toLocaleString(locale)}
         </h2>
-        <p className="text-xs text-gray-400">Saldo yang dapat ditarik</p>
+        <p className="text-xs text-gray-400">
+          {t("profile_withdraw_available")}
+        </p>
       </div>
 
       <div className="mb-6">
         <label className="block text-xs text-gray-400 mb-1.5 font-medium">
-          Nominal Penarikan
+          {t("profile_withdraw_amount")}
         </label>
         <div className="relative">
           <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-medium">
@@ -121,31 +128,31 @@ export default function WithdrawalModal({
           <input
             type="text"
             className="w-full pl-10 pr-16 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-[#1E1E1E] focus:outline-none focus:ring-1 focus:ring-[#3197A5] transition-all"
-            placeholder="Minimum Rp 10.000"
-            value={amount ? parseInt(amount).toLocaleString("id-ID") : ""}
+            placeholder={t("profile_withdraw_amount_placeholder")}
+            value={amount ? parseInt(amount).toLocaleString(locale) : ""}
             onChange={(e) => handleAmountChange(e.target.value)}
           />
           <button
             onClick={() => setAmount(balance.toString())}
             className="absolute right-4 top-1/2 -translate-y-1/2 text-[#3197A5] text-xs font-bold hover:underline"
           >
-            Semua
+            {t("profile_withdraw_all")}
           </button>
         </div>
         <p className="text-[10px] text-gray-400 mt-2 flex items-center gap-1">
-          <span className="w-1 h-1 rounded-full bg-gray-400"></span> Transaksi
-          bebas nominal Rp 10.000
+          <span className="w-1 h-1 rounded-full bg-gray-400"></span>{" "}
+          {t("profile_withdraw_min_note")}
         </p>
         {parseInt(amount) > balance && (
           <p className="text-xs text-red-500 mt-2 font-medium">
-            Saldo tidak mencukupi
+            {t("profile_withdraw_insufficient")}
           </p>
         )}
       </div>
 
       <div className="mb-8">
         <label className="block text-xs text-gray-400 mb-1.5 font-medium">
-          Transfer ke
+          {t("profile_withdraw_transfer_to")}
         </label>
         <button
           onClick={handleOpenBankSelection}
@@ -165,7 +172,9 @@ export default function WithdrawalModal({
                 </div>
               </>
             ) : (
-              <span className="text-xs text-gray-400">Pilih Rekening Bank</span>
+              <span className="text-xs text-gray-400">
+                {t("profile_withdraw_select_bank_placeholder")}
+              </span>
             )}
           </div>
           <ChevronRight
@@ -180,16 +189,16 @@ export default function WithdrawalModal({
           onClick={onClose}
           className="flex-1 px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-full text-sm font-medium hover:bg-gray-50 transition-colors"
         >
-          Batal
+          {t("profile_cancel")}
         </button>
         <button
           onClick={handleNext}
           disabled={
-            !amount || parseInt(amount) < 10000 || parseInt(amount) > balance
+            !amount || parseInt(amount) < 100000 || parseInt(amount) > balance
           }
           className="flex-1 px-4 py-2 bg-[#3197A5] text-white rounded-full text-sm font-medium hover:bg-[#288a96] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          Tarik Dana
+          {t("profile_referral_withdraw")}
         </button>
       </div>
     </>
@@ -199,7 +208,9 @@ export default function WithdrawalModal({
   const renderSelectBankStep = () => (
     <>
       <div className="flex justify-between items-center mb-6">
-        <h3 className="text-lg font-bold text-[#1E1E1E]">Rekening Bank</h3>
+        <h3 className="text-lg font-bold text-[#1E1E1E]">
+          {t("profile_withdraw_bank_title")}
+        </h3>
         <button
           onClick={onClose}
           className="text-gray-400 hover:text-gray-600 transition-colors"
@@ -210,7 +221,7 @@ export default function WithdrawalModal({
 
       <div className="mb-2">
         <p className="text-xs font-bold text-[#1E1E1E] mb-4">
-          Pilih Rekening Pencairan
+          {t("profile_withdraw_select_payout")}
         </p>
       </div>
 
@@ -245,7 +256,7 @@ export default function WithdrawalModal({
           className="w-full py-4 border border-dashed border-gray-300 rounded-2xl text-[#3197A5] text-xs font-bold flex items-center justify-center gap-2 hover:bg-gray-50 transition-colors"
         >
           <Plus size={16} />
-          Tambah Rekening
+          {t("profile_withdraw_add_bank")}
         </button>
       </div>
 
@@ -254,7 +265,7 @@ export default function WithdrawalModal({
           onClick={() => setStep("INPUT")}
           className="flex-1 px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-full text-sm font-medium hover:bg-gray-50 transition-colors"
         >
-          Kembali
+          {t("profile_withdraw_back")}
         </button>
         {/* If no bank selected, this would be disabled or act as 'select' */}
         {savedBank && (
@@ -262,7 +273,7 @@ export default function WithdrawalModal({
             onClick={() => setStep("CONFIRM")}
             className="flex-1 px-4 py-2 bg-[#3197A5] text-white rounded-full text-sm font-medium hover:bg-[#288a96] transition-colors"
           >
-            Pilih
+            {t("profile_withdraw_select")}
           </button>
         )}
       </div>
@@ -273,7 +284,9 @@ export default function WithdrawalModal({
   const renderConfirmStep = () => (
     <>
       <div className="flex justify-between items-center mb-6">
-        <h3 className="text-lg font-bold text-[#1E1E1E]">Konfirmasi</h3>
+        <h3 className="text-lg font-bold text-[#1E1E1E]">
+          {t("profile_withdraw_confirm_title")}
+        </h3>
         <button
           onClick={onClose}
           className="text-gray-400 hover:text-gray-600 transition-colors"
@@ -290,24 +303,34 @@ export default function WithdrawalModal({
         </div>
         <div className="h-px bg-gray-100 my-3"></div>
         <div className="flex justify-between items-center text-xs mb-3">
-          <span className="text-gray-400">Nominal Penarikan</span>
+          <span className="text-gray-400">{t("profile_withdraw_amount")}</span>
           <span className="font-bold text-[#1E1E1E]">
-            Rp {parseInt(amount).toLocaleString("id-ID")},00
+            Rp{" "}
+            {parseInt(amount).toLocaleString(locale, {
+              minimumFractionDigits: 2,
+            })}
           </span>
         </div>
         <div className="flex justify-between items-center text-xs mb-3">
-          <span className="text-gray-400">Estimasi Pencairan</span>
-          <span className="font-bold text-[#1E1E1E]">Real-time (dalam beberapa menit)</span>
+          <span className="text-gray-400">
+            {t("profile_withdraw_estimate")}
+          </span>
+          <span className="font-bold text-[#1E1E1E]">
+            {t("profile_withdraw_estimate_value")}
+          </span>
         </div>
         <div className="flex justify-between items-center text-xs mb-3">
-          <span className="text-gray-400">Biaya Admin</span>
+          <span className="text-gray-400">{t("profile_withdraw_admin_fee")}</span>
           <span className="font-bold text-[#1E1E1E]">-</span>
         </div>
         <div className="h-px bg-gray-100 my-3"></div>
         <div className="flex justify-between items-center">
           <span className="text-sm font-bold text-[#1E1E1E]">Total</span>
           <span className="text-lg font-bold text-[#1E1E1E]">
-            Rp {parseInt(amount).toLocaleString("id-ID")},00
+            Rp{" "}
+            {parseInt(amount).toLocaleString(locale, {
+              minimumFractionDigits: 2,
+            })}
           </span>
         </div>
       </div>
@@ -317,14 +340,16 @@ export default function WithdrawalModal({
           onClick={() => setStep("INPUT")}
           className="flex-1 px-4 py-2.5 bg-white border border-gray-200 text-gray-600 rounded-full text-sm font-medium hover:bg-gray-50 transition-colors"
         >
-          Batal
+          {t("profile_cancel")}
         </button>
         <button
           onClick={handleNext}
           disabled={isLoadingAction}
           className="flex-1 px-4 py-2.5 bg-[#3197A5] text-white rounded-full text-sm font-medium hover:bg-[#288a96] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
         >
-          {isLoadingAction ? "Memproses..." : "Konfirmasi"}
+          {isLoadingAction
+            ? t("profile_withdraw_processing")
+            : t("profile_withdraw_confirm")}
         </button>
       </div>
     </>
@@ -344,10 +369,10 @@ export default function WithdrawalModal({
       </div>
 
       <h3 className="text-lg font-bold text-[#1E1E1E] mb-2">
-        Penarikan kamu sedang diproses ⏳
+        {t("profile_withdraw_success_title")}
       </h3>
       <p className="text-xs text-gray-400 mb-8 max-w-xs mx-auto">
-        Dana akan masuk ke rekening kamu dalam beberapa menit.
+        {t("profile_withdraw_success_desc")}
       </p>
 
       <div className="bg-[#F5FBFC] rounded-xl p-4 mb-8">
@@ -355,10 +380,13 @@ export default function WithdrawalModal({
           Bank {savedBank?.bank_name} •••• {savedBank?.account_number.slice(-4)}
         </p>
         <p className="text-xl font-bold text-[#3197A5]">
-          Rp {parseInt(amount).toLocaleString("id-ID")},00
+          Rp{" "}
+          {parseInt(amount).toLocaleString(locale, {
+            minimumFractionDigits: 2,
+          })}
         </p>
         <p className="text-[10px] text-gray-400 mt-1">
-          {new Date().toLocaleString("en-GB", {
+          {new Date().toLocaleString(locale, {
             day: "numeric",
             month: "short",
             year: "numeric",
@@ -372,7 +400,7 @@ export default function WithdrawalModal({
         onClick={onClose}
         className="w-full px-4 py-3 bg-white border border-gray-200 text-gray-600 rounded-full text-sm font-medium hover:bg-gray-50 transition-colors"
       >
-        Tutup
+        {t("profile_withdraw_close")}
       </button>
     </div>
   );

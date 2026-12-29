@@ -16,6 +16,16 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
+const getInitials = (name: string) => {
+  if (!name) return "U";
+  return name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase()
+    .substring(0, 2);
+};
+
 export default function CmsDashboardPage() {
   const { data: statsData } = useGetDashboardStatsQuery(undefined);
   const { data: topAudiosData } = useGetTopAudiosQuery({ limit: 5 });
@@ -179,12 +189,18 @@ export default function CmsDashboardPage() {
                 key={idx}
                 className="flex items-center gap-4 border-b border-gray-50 pb-4 last:border-0 last:pb-0"
               >
-                <div className="w-10 h-10 bg-gray-100 rounded-full flex-shrink-0 overflow-hidden">
-                  <img
-                    src={user.avatar || "https://placehold.co/100"}
-                    alt={user.name}
-                    className="w-full h-full object-cover"
-                  />
+                <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary-600 rounded-full flex-shrink-0 flex items-center justify-center overflow-hidden">
+                  {user.avatar ? (
+                    <img
+                      src={user.avatar}
+                      alt={user.name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-white text-sm font-semibold">
+                      {getInitials(user.name)}
+                    </span>
+                  )}
                 </div>
                 <div className="flex-1">
                   <h4 className="text-sm font-bold text-gray-800">

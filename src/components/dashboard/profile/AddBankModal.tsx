@@ -2,6 +2,7 @@
 
 import { X, ChevronDown, Check, Info } from "lucide-react";
 import { useState } from "react";
+import { useI18n } from "@/i18n";
 import toast from "react-hot-toast";
 
 const BANK_OPTIONS = [
@@ -40,6 +41,7 @@ export default function AddBankModal({
   onSubmit,
   isLoading = false,
 }: AddBankModalProps) {
+  const { t } = useI18n();
   const [formData, setFormData] = useState({
     bank_name: "BCA",
     bank_code: "bca",
@@ -52,7 +54,7 @@ export default function AddBankModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.account_number || !formData.account_holder_name) {
-      toast.error("Mohon lengkapi data rekening");
+      toast.error(t("profile_bank_incomplete"));
       return;
     }
     await onSubmit(formData);
@@ -66,7 +68,7 @@ export default function AddBankModal({
       >
         <div className="flex justify-between items-center mb-6">
           <h3 className="text-lg font-bold text-[#1E1E1E]">
-            Tambah Rekening Bank
+            {t("profile_bank_title")}
           </h3>
           <button
             onClick={onClose}
@@ -79,7 +81,7 @@ export default function AddBankModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-xs text-gray-400 mb-1.5 font-medium">
-              Nama Bank
+              {t("profile_bank_name")}
             </label>
             <div className="relative">
               <select
@@ -103,11 +105,11 @@ export default function AddBankModal({
 
           <div>
             <label className="block text-xs text-gray-400 mb-1.5 font-medium">
-              Nomor Rekening
+              {t("profile_bank_account_number")}
             </label>
             <input
               type="text"
-              placeholder="Contoh: 1234567890"
+              placeholder={t("profile_bank_account_number_placeholder")}
               className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-[#1E1E1E] placeholder:text-gray-300 focus:outline-none focus:ring-1 focus:ring-[#3197A5] focus:border-[#3197A5] transition-all"
               value={formData.account_number}
               onChange={(e) => {
@@ -119,11 +121,11 @@ export default function AddBankModal({
 
           <div>
             <label className="block text-xs text-gray-400 mb-1.5 font-medium">
-              Nama Pemilik Rekening
+              {t("profile_bank_holder")}
             </label>
             <input
               type="text"
-              placeholder="Nama sesuai buku tabungan"
+              placeholder={t("profile_bank_holder_placeholder")}
               className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-[#1E1E1E] placeholder:text-gray-300 focus:outline-none focus:ring-1 focus:ring-[#3197A5] focus:border-[#3197A5] transition-all"
               value={formData.account_holder_name}
               onChange={(e) =>
@@ -135,8 +137,7 @@ export default function AddBankModal({
           <div className="flex items-center gap-2 pt-2">
             <Info size={16} className="text-gray-400" />
             <p className="text-[10px] text-gray-400 leading-tight">
-              Pastikan nama kamu sama dengan nama yang terdaftar di rekening
-              bank kamu.
+              {t("profile_bank_note")}
             </p>
           </div>
 
@@ -146,14 +147,14 @@ export default function AddBankModal({
               onClick={onClose}
               className="flex-1 px-4 py-2.5 bg-white border border-gray-200 text-gray-600 rounded-full text-sm font-medium hover:bg-gray-50 transition-colors"
             >
-              Batal
+              {t("profile_cancel")}
             </button>
             <button
               type="submit"
               disabled={isLoading}
               className="flex-1 px-4 py-2.5 bg-[#3197A5] text-white rounded-full text-sm font-medium hover:bg-[#288a96] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
-              {isLoading ? "Menyimpan..." : "Simpan"}
+              {isLoading ? t("profile_bank_saving") : t("profile_bank_save")}
             </button>
           </div>
         </form>

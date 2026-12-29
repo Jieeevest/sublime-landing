@@ -2,6 +2,7 @@
 
 import { X, Copy, Check } from "lucide-react";
 import { useState } from "react";
+import { useI18n } from "@/i18n";
 import toast from "react-hot-toast";
 
 interface ShareReferralModalProps {
@@ -15,6 +16,7 @@ export default function ShareReferralModal({
   onClose,
   referralLink,
 }: ShareReferralModalProps) {
+  const { t } = useI18n();
   const [copied, setCopied] = useState(false);
 
   if (!isOpen) return null;
@@ -22,7 +24,7 @@ export default function ShareReferralModal({
   const handleCopy = () => {
     navigator.clipboard.writeText(referralLink);
     setCopied(true);
-    toast.success("Link berhasil disalin!");
+    toast.success(t("profile_share_link_copied"));
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -216,17 +218,16 @@ export default function ShareReferralModal({
           </div>
 
           <h2 className="text-2xl font-bold text-[#1E1E1E] mb-2">
-            Bagikan Kode Referral
+            {t("profile_referral_share_code")}
           </h2>
           <p className="text-gray-500 mb-8 max-w-sm">
-            Ajak temanmu bergabung dan dapatkan royalti 20% setiap bulan selama
-            mereka berlangganan.
+            {t("profile_share_desc")}
           </p>
 
           {/* Link Section */}
           <div className="w-full relative mb-8">
             <span className="absolute -top-3 left-4 bg-white px-2 text-xs text-gray-400">
-              Link Referral
+              {t("profile_share_link_label")}
             </span>
             <div className="flex items-center w-full border border-dashed border-gray-300 rounded-xl px-4 py-4">
               <input
@@ -248,7 +249,7 @@ export default function ShareReferralModal({
           {/* Social Share Section */}
           <div className="w-full text-left">
             <h4 className="text-sm font-bold text-[#1E1E1E] mb-4">
-              Bagikan ke
+              {t("profile_share_to")}
             </h4>
             <div className="flex justify-between items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
               {socialMedia.map((social, idx) => (

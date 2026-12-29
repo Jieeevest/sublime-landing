@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { Eye, EyeOff, Info } from "lucide-react";
 import { useChangePasswordMutation } from "@/redux/api/sublimeApi";
+import { useI18n } from "@/i18n";
 import toast from "react-hot-toast";
 
 export default function SecurityTab() {
+  const { t } = useI18n();
   const [formData, setFormData] = useState({
     oldPassword: "",
     newPassword: "",
@@ -41,17 +43,17 @@ export default function SecurityTab() {
       !formData.newPassword ||
       !formData.confirmPassword
     ) {
-      toast.error("Harap isi semua kolom.");
+      toast.error(t("profile_security_required"));
       return;
     }
 
     if (formData.newPassword.length < 6) {
-      toast.error("Kata sandi baru minimal 6 karakter.");
+      toast.error(t("profile_security_min_length"));
       return;
     }
 
     if (formData.newPassword !== formData.confirmPassword) {
-      toast.error("Konfirmasi kata sandi tidak cocok.");
+      toast.error(t("profile_security_mismatch"));
       return;
     }
 
@@ -61,7 +63,7 @@ export default function SecurityTab() {
         new_password: formData.newPassword,
       }).unwrap();
 
-      toast.success("Kata sandi berhasil diperbarui!");
+      toast.success(t("profile_security_success"));
 
       // Reset form
       setFormData({
@@ -74,19 +76,27 @@ export default function SecurityTab() {
       const errorMessage =
         e?.data?.description ||
         e?.data?.message ||
-        "Gagal mengubah kata sandi.";
+        t("profile_security_failed");
       toast.error(errorMessage);
     }
   };
 
   return (
     <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-gray-100 font-sans">
-      <div className="space-y-6 max-w-full">
+      <div className="mb-6">
+        <h3 className="text-lg font-bold text-[#1F1F1F]">
+          {t("profile_security_title")}
+        </h3>
+        <p className="text-sm text-[#8E8E8E] mt-1">
+          {t("profile_security_desc")}
+        </p>
+      </div>
+      <div className="space-y-6 max-w-xl">
         {/* Old Password */}
         <div className="space-y-2">
           <div className="relative border border-gray-200 rounded-lg px-4 py-3 focus-within:border-[#3197A5] transition-colors group">
             <label className="block text-xs text-gray-400 mb-1 group-focus-within:text-[#3197A5] transition-colors">
-              Kata Sandi Lama
+              {t("profile_security_old")}
             </label>
             <input
               type={showPassword.old ? "text" : "password"}
@@ -94,7 +104,7 @@ export default function SecurityTab() {
               value={formData.oldPassword}
               onChange={handleChange}
               className="w-full outline-none text-[#1F1F1F] text-sm font-medium bg-transparent pr-8"
-              placeholder="Masukkan kata sandi lama"
+              placeholder={t("profile_security_old_placeholder")}
             />
             <button
               onClick={() => togglePassword("old")}
@@ -109,7 +119,7 @@ export default function SecurityTab() {
         <div className="space-y-2">
           <div className="relative border border-gray-200 rounded-lg px-4 py-3 focus-within:border-[#3197A5] transition-colors group">
             <label className="block text-xs text-gray-400 mb-1 group-focus-within:text-[#3197A5] transition-colors">
-              Kata Sandi Baru
+              {t("profile_security_new")}
             </label>
             <input
               type={showPassword.new ? "text" : "password"}
@@ -117,7 +127,7 @@ export default function SecurityTab() {
               value={formData.newPassword}
               onChange={handleChange}
               className="w-full outline-none text-[#1F1F1F] text-sm font-medium bg-transparent pr-8"
-              placeholder="Masukkan kata sandi baru"
+              placeholder={t("profile_security_new_placeholder")}
             />
             <button
               onClick={() => togglePassword("new")}
@@ -128,7 +138,7 @@ export default function SecurityTab() {
           </div>
           <div className="flex items-center gap-2 text-xs text-gray-400 ml-1">
             <Info size={12} className="text-gray-400" />
-            <span>Kata sandi minimal harus terdiri dari 6 karakter.</span>
+            <span>{t("profile_security_new_hint")}</span>
           </div>
         </div>
 
@@ -136,7 +146,7 @@ export default function SecurityTab() {
         <div className="space-y-2">
           <div className="relative border border-gray-200 rounded-lg px-4 py-3 focus-within:border-[#3197A5] transition-colors group">
             <label className="block text-xs text-gray-400 mb-1 group-focus-within:text-[#3197A5] transition-colors">
-              Konfirmasi Kata Sandi Baru
+              {t("profile_security_confirm")}
             </label>
             <input
               type={showPassword.confirm ? "text" : "password"}
@@ -144,7 +154,7 @@ export default function SecurityTab() {
               value={formData.confirmPassword}
               onChange={handleChange}
               className="w-full outline-none text-[#1F1F1F] text-sm font-medium bg-transparent pr-8"
-              placeholder="Konfirmasi kata sandi baru"
+              placeholder={t("profile_security_confirm_placeholder")}
             />
             <button
               onClick={() => togglePassword("confirm")}
@@ -165,7 +175,7 @@ export default function SecurityTab() {
             {isLoading && (
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
             )}
-            Simpan Perubahan
+            {t("profile_save")}
           </button>
         </div>
       </div>
