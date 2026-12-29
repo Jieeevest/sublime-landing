@@ -46,6 +46,12 @@ export default function CmsSidebar() {
       icon: "ticket",
       href: "/cms/tickets",
     },
+    {
+      id: "banner",
+      label: t("menu_banner"),
+      icon: "image",
+      href: "/cms/banner",
+    },
     // {
     //   id: "prompts",
     //   label: t("menu_prompts"),
@@ -175,6 +181,23 @@ export default function CmsSidebar() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 010 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 010-4V7a2 2 0 00-2-2H5z"
+                    />
+                  </svg>
+                )}
+                {item.icon === "image" && (
+                  <svg
+                    className={`w-6 h-6 text-white ${
+                      isActive ? "opacity-100" : "opacity-50"
+                    }`}
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
                     />
                   </svg>
                 )}
