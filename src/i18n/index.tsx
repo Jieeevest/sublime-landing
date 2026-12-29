@@ -304,10 +304,10 @@ const dict: Dict = {
       "Ajak teman atau kerabat menggunakan kode referal unik kamu.",
     referral_program_step_2_title: "Dapatkan Bonus",
     referral_program_step_2_desc:
-      "Setiap ada yang berlangganan (Rp135.900 + pajak), kamu otomatis dapat Rp27.600.",
+      "Setiap ada yang berlangganan (Rp135.900 + pajak), kamu otomatis dapat Rp27.180.",
     referral_program_step_3_title: "Bonus Berulang",
     referral_program_step_3_desc:
-      "Kamu akan terus mendapatkan Rp27.600 selama mereka memperpanjang langganannya.",
+      "Kamu akan terus mendapatkan Rp27.180 selama mereka memperpanjang langganannya.",
     referral_program_withdrawal_title: "Ketentuan Penarikan (WD)",
     referral_program_withdrawal_1:
       "Minimal penarikan saldo adalah Rp100.000.",
@@ -927,10 +927,10 @@ const dict: Dict = {
       "Invite friends or relatives using your unique referral code.",
     referral_program_step_2_title: "Get Rewarded",
     referral_program_step_2_desc:
-      "Every time someone subscribes (Rp135.900 + tax), you automatically earn Rp27.600.",
+      "Every time someone subscribes (Rp135.900 + tax), you automatically earn Rp27.180.",
     referral_program_step_3_title: "Recurring Bonus",
     referral_program_step_3_desc:
-      "You will keep earning Rp27.600 as long as they renew their subscription.",
+      "You will keep earning Rp27.180 as long as they renew their subscription.",
     referral_program_withdrawal_title: "Withdrawal Terms",
     referral_program_withdrawal_1:
       "The minimum balance withdrawal is Rp100.000.",
